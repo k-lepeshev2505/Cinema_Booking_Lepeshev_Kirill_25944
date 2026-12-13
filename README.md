@@ -76,6 +76,11 @@ ctest --test-dir build-qt --output-on-failure
 
 Сохранённые результаты доступны в [HTML-отчёте](docs/coverage-results/index.html).
 
+## Документация
+
+Работа с приложением, его устройство и ограничения описаны в
+[документации](docs/documentation.md).
+
 ## Структура проекта
 
 ```text
@@ -93,6 +98,7 @@ cinema-booking/
 ├── tests/                  # Модульные и интеграционные тесты
 │
 ├── docs/
+│   ├── documentation.md    # Руководство и устройство приложения
 │   ├── coverage.md         # Инструкция по измерению покрытия
 │   └── coverage-results/   # Сохранённые отчёты gcovr
 │
