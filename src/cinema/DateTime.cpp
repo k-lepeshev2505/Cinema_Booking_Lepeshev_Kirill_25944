@@ -1,4 +1,5 @@
 #include "DateTime.h"
+#include <cstddef>
 #include <stdexcept>
 #include <sstream>
 #include <iomanip>
@@ -81,7 +82,7 @@ std::string DateTime::getDateTime() const{
 
 DateTime DateTime::fromString(const std::string& text){
 
-    int dtLength = 16;
+    const std::size_t dtLength = 16;
 
     if(text.length() != dtLength)
         throw std::invalid_argument("String must be 16 length");
@@ -89,7 +90,7 @@ DateTime DateTime::fromString(const std::string& text){
     if(text[4] != '-' || text[7] != '-' || text[10] != ' ' || text[13] != ':')
         throw std::invalid_argument("Invalid time date format");
 
-    for(int i=0; i < dtLength; i++){
+    for(std::size_t i=0; i < dtLength; i++){
         if(i == 4 || i == 7 || i == 10 || i == 13)
             continue;
         if(text[i] < '0' || text[i] > '9')

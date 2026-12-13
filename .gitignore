@@ -5,6 +5,7 @@
 # Локальные настройки IDE
 .vs/
 .idea/
+/.qtcreator/
 *.user
 *.user.*
 
