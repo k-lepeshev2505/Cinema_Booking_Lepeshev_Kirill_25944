@@ -25,8 +25,8 @@ void HallListDialog::run(Cinema& cinema) {
         appendRow(table, {num(hall.getId()), qs(hall.getName()), num(hall.getRowCount()), num(hall.getSeatsPerRow())});
 
     QTimer::singleShot(0, table, [table]{
-            Gui::fitColumns(table);
-        }
-    );
+        Gui::fitColumns(table);
+    });
+    
     dialog.exec();
 }

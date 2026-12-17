@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Кинотеатр — бронирование мест</string>
+   <string>Cinema Booking</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_3">
@@ -30,7 +30,7 @@
            </font>
           </property>
           <property name="text">
-           <string>Кинотеатр — бронирование мест</string>
+           <string>Система бронирования мест в кинотеатре</string>
           </property>
           <property name="textFormat">
            <enum>Qt::TextFormat::AutoText</enum>

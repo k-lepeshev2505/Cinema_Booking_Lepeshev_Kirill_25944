@@ -40,9 +40,8 @@ void SessionListDialog::refreshSessions(Cinema& cinema){
     count->setText(QStringLiteral("Найдено сеансов: %1").arg(table->rowCount()));
 
     QTimer::singleShot(0, table, [table]{
-            Gui::fitColumns(table);
-        }
-    );
+        Gui::fitColumns(table);
+    });
 }
 
 void SessionListDialog::openSelectedSession(Cinema& cinema){

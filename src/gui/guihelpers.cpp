@@ -6,6 +6,17 @@
 
 namespace Gui {
 
+bool TableResizeFilter::eventFilter(QObject* object, QEvent* event){
+    if(event->type() == QEvent::Resize){
+        QTimer::singleShot(0, table_, [table = table_]{
+            fitColumns(table);
+        });
+    }
+    return QObject::eventFilter(object, event);
+}
+
+TableResizeFilter::TableResizeFilter(QTableWidget* table): QObject(table), table_(table) {}
+
 QString qs(const std::string& value){
     return QString::fromStdString(value);
 }
@@ -59,6 +70,7 @@ void configureTable(QTableWidget* table){
     table->setWordWrap(false);
     table->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
     table->horizontalHeader()->setStretchLastSection(false);
+    table->viewport()->installEventFilter(new TableResizeFilter(table));
 }
 
 void appendRow(QTableWidget* table, const QStringList& values){

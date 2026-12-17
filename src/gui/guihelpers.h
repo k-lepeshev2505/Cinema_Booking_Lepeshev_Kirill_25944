@@ -1,5 +1,7 @@
 #pragma once
 #include "Cinema.h"
+#include <QEvent>
+#include <QTimer>
 #include <QAbstractItemView>
 #include <QCheckBox>
 #include <QComboBox>
@@ -24,6 +26,16 @@
 #include <vector>
 
 namespace Gui {
+
+class TableResizeFilter : public QObject{
+    QTableWidget* table_;
+
+protected:
+    bool eventFilter(QObject* object, QEvent* event) override;
+
+public:
+    explicit TableResizeFilter(QTableWidget* table);
+};
 
 template<class F> void safely(QWidget* parent, F&& action){
     try{
