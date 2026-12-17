@@ -51,3 +51,33 @@ if(WIN32)
         target_sources(cinema_app PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/appicon.rc")
     endif()
 endif()
+
+
+if(WIN32 AND MINGW AND QT_VERSION_MAJOR EQUAL 6)
+    find_program(WINDEPLOYQT windeployqt
+        HINTS "${Qt6_DIR}/../../../bin"
+        NO_DEFAULT_PATH
+        REQUIRED
+    )
+    get_filename_component(QT_BIN "${WINDEPLOYQT}" DIRECTORY)
+    get_filename_component(MINGW_BIN "${CMAKE_CXX_COMPILER}" DIRECTORY)
+    get_filename_component(POSTGRESQL_BIN "${PostgreSQL_INCLUDE_DIR}/../bin" ABSOLUTE)
+
+    add_custom_command(TARGET cinema_app POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E env
+            "PATH=${QT_BIN};${MINGW_BIN};$ENV{PATH}"
+            "${WINDEPLOYQT}" --compiler-runtime --no-translations "$<TARGET_FILE:cinema_app>"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "$<TARGET_FILE_DIR:cinema_app>/translations"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${QT_BIN}/../translations/qtbase_ru.qm"
+            "$<TARGET_FILE_DIR:cinema_app>/translations"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${POSTGRESQL_BIN}/libpq.dll"
+            "${POSTGRESQL_BIN}/libintl-9.dll"
+            "${POSTGRESQL_BIN}/libiconv-2.dll"
+            "${POSTGRESQL_BIN}/libssl-3-x64.dll"
+            "${POSTGRESQL_BIN}/libcrypto-3-x64.dll"
+            "$<TARGET_FILE_DIR:cinema_app>"
+        VERBATIM)
+endif()

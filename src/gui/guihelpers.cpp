@@ -56,8 +56,9 @@ void configureTable(QTableWidget* table){
     table->setSelectionBehavior(QAbstractItemView::SelectRows);
     table->setSelectionMode(QAbstractItemView::SingleSelection);
     table->verticalHeader()->hide();
-    table->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
-    table->horizontalHeader()->setStretchLastSection(true);
+    table->setWordWrap(false);
+    table->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
+    table->horizontalHeader()->setStretchLastSection(false);
 }
 
 void appendRow(QTableWidget* table, const QStringList& values){
@@ -183,4 +184,28 @@ void showTicket(Cinema& cinema, int id, QWidget* parent){
 void showSessionTickets(Cinema& cinema, int id, QWidget* parent){
     SessionTicketsDialog dialog(parent); dialog.run(cinema, id);
 }
+
+void fitColumns(QTableWidget* table){
+    table->resizeColumnsToContents();
+
+    int total = 0;
+    for(int col = 0; col < table->columnCount(); col++){
+        table->setColumnWidth(col, table->columnWidth(col) + 24);
+        total += table->columnWidth(col);
+    }
+
+    int extra = table->viewport()->width() - total;
+
+    if(extra <= 0)
+        return;
+
+    for(int col = 0; col < table->columnCount(); col++){
+        const int width = table->columnWidth(col);
+        const int share = extra * width / total;
+        table->setColumnWidth(col, width + share);
+        extra -= share;
+        total -= width;
+    }
+}
+
 }

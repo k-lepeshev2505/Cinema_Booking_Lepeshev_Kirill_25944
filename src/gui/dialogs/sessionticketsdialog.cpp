@@ -42,6 +42,11 @@ void SessionTicketsDialog::refreshTickets(Cinema& cinema, int sessionId){
         appendRow(table, {num(t.getId()), num(t.getSeat().getRow()), num(t.getSeat().getNumber()), statusText(t.getStatus())});
 
     count->setText(QStringLiteral("Найдено билетов: %1").arg(table->rowCount()));
+
+    QTimer::singleShot(0, table, [table]{
+            Gui::fitColumns(table);
+        }
+    );
 }
 
 void SessionTicketsDialog::openSelectedTicket(Cinema& cinema, int sessionId){

@@ -63,4 +63,6 @@ void showSession(Cinema& cinema, int id, QWidget* parent);
 void showTicket(Cinema& cinema, int id, QWidget* parent);
 
 void showSessionTickets(Cinema& cinema, int id, QWidget* parent);
+
+void fitColumns(QTableWidget* table);
 }
