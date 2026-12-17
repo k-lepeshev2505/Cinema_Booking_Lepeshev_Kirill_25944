@@ -28,7 +28,7 @@ int main(int argc, char *argv[]) {
     QApplication::setApplicationName(QStringLiteral("Cinema Booking"));
 
     const QByteArray env = qgetenv("CINEMA_DB_CONNINFO");
-    const std::string connectionInfo = env.isEmpty() ? "host=127.0.0.1 port=5432 dbname=cinema_booking user=cinema_app connect_timeout=5" : env.toStdString();
+    const std::string connectionInfo = env.isEmpty() ? "host=127.0.0.1 port=5432 dbname=cinema_booking user=postgres connect_timeout=5" : env.toStdString();
 
     std::unique_ptr<PostgresStorage> storage;
     while(!storage){

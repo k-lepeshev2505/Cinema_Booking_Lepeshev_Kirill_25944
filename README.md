@@ -30,31 +30,21 @@ Cinema Booking — настольное приложение для автома
 Для сборки через Qt Creator необходимы комплект Qt MinGW 64-bit, CMake и PostgreSQL с библиотекой libpq.
 
 1. Создайте базу данных `cinema_booking` и выполните в ней скрипт [sql/schema.sql](sql/schema.sql).
-2. Создайте пользователя PostgreSQL `cinema_app` с паролем. В базе `cinema_booking` выдайте ему права на подключение и работу с таблицами:
-
-   ```sql
-   GRANT CONNECT ON DATABASE cinema_booking TO cinema_app;
-   GRANT USAGE ON SCHEMA public TO cinema_app;
-   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
-       public.halls, public.sessions, public.tickets TO cinema_app;
-   GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO cinema_app;
-   ```
-
-3. Если сервер требует пароль, добавьте его в локальный файл `%APPDATA%\postgresql\pgpass.conf`:
+2. Если сервер требует пароль, добавьте его в локальный файл `%APPDATA%\postgresql\pgpass.conf`:
 
    ```text
-   127.0.0.1:5432:cinema_booking:cinema_app:ваш_пароль
+   127.0.0.1:5432:cinema_booking:postgres:ваш_пароль
    ```
 
    Не добавляйте файл с паролем в репозиторий.
 
-4. Откройте корневой `CMakeLists.txt` в Qt Creator и выберите комплект Desktop Qt MinGW 64-bit. Укажите пути к библиотеке и заголовкам PostgreSQL в настройках CMake.
-5. Соберите проект и запустите цель `cinema_app`. В Windows при сборке с Qt 6 и MinGW необходимые библиотеки копируются в каталог сборки. Из этого каталога приложение можно запустить через `cinema_app.exe` без Qt Creator.
+3. Откройте корневой `CMakeLists.txt` в Qt Creator и выберите комплект Desktop Qt MinGW 64-bit. Укажите пути к библиотеке и заголовкам PostgreSQL в настройках CMake.
+4. Соберите проект и запустите цель `cinema_app`. В Windows при сборке с Qt 6 и MinGW необходимые библиотеки копируются в каталог сборки. Из этого каталога приложение можно запустить через `cinema_app.exe` без Qt Creator.
 
-По умолчанию приложение подключается к локальному серверу PostgreSQL со следующими параметрами:
+По умолчанию приложение подключается к локальному серверу PostgreSQL под существующим пользователем `postgres`. Создавать отдельного пользователя для локального запуска не требуется. Параметры подключения:
 
 ```text
-host=127.0.0.1 port=5432 dbname=cinema_booking user=cinema_app connect_timeout=5
+host=127.0.0.1 port=5432 dbname=cinema_booking user=postgres connect_timeout=5
 ```
 
 Для подключения с другими параметрами задайте переменную `CINEMA_DB_CONNINFO`. При запуске через Qt Creator укажите её в настройках среды запуска цели `cinema_app`. При запуске через `cinema_app.exe` задайте её в среде Windows. Пароль храните в `pgpass.conf`.
